@@ -1,0 +1,35 @@
+{
+  "format": "savo-slides-provenance",
+  "format_version": 1,
+  "engine": {
+    "version": "v0.2.457_beta",
+    "tree": "b81fe5864e0aabee30e198847e10443302e3148b",
+    "tree_parts": {
+      "engine": "eece147dabea7b21f6745966fc763ac3d0f561db",
+      "savo_slides": "a39331c030e262a14f2e65cd8c4c93489678f488",
+      "config/engine.yaml": "1dc0a5a1ba5175a62d520170be7a30763fa0aca1",
+      "config/themes": "986fa8acb7d738b9b1275940e42bdb26d3e4ba6b"
+    },
+    "dirty": false,
+    "source": "repo"
+  },
+  "content": {
+    "deck": "i2rs-ch05-knowledge-based",
+    "version": "v0.1.13",
+    "path": "decks/i2rs/ch05-knowledge-based",
+    "tree": "e1c1b8e08c3cb0c90c264204c3f8738817cfcb8f",
+    "tree_parts": {
+      "decks/i2rs/ch05-knowledge-based": "5647e709d71fc41827173285091f3d35f3e284c0",
+      "decks/i2rs/course.yaml": "e9e0491fb6acb5a966920440781c733355163371"
+    },
+    "dirty": false
+  },
+  "build": {
+    "stamp": "2611281606",
+    "source_date_epoch": 1795871170,
+    "target": "student",
+    "commit": "8a5f7a2caba2ab5d66a3483356d3fbad028312c6",
+    "dirty": false,
+    "katex": "0.19.0"
+  }
+}

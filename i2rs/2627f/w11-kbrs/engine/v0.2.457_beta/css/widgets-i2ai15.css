@@ -1,0 +1,109 @@
+/* WP-108 (D-199, D-189 pattern; the I2AI closing deck, AIMA chapters 28 and 29): the look of the new modes of this deck (pipeline: agent, rooms, chain; chart-draw: series; table-highlight: levels; compare: strip) and the parts they share (widgets/i2ai15-common.js).
+   Same rules as widgets.css, widgets-w07.css and widgets-w11.css: tokens only, no colour literal; units are stage pixels (a mode draws a box of 1680 x 600 and scales it once to its room, widgets/frames.js `fit`); the semantic roles of text are engine/css/roles.css ([data-role]) and no colour is written on an element that carries one.
+   Motion is not here: it is the Plan a widget returns (opacity, transform; D-039). A category is never colour alone (D-068): a limit is dashed and carries a cross, a way is solid and carries a tick, a term is a solid frame with a dot, a ring is double.
+   Prefix .i2- for everything (the parts the modes share and the parts of one mode, which name the mode: .i2-ag agent, .i2-rm rooms, .i2-ch chain, .i2-sr series, .i2-lv levels, .i2-st strip). */
+.i2-root{font-family:var(--f-body);color:var(--ink)}
+.i2-abs{position:absolute;box-sizing:border-box}
+
+/* ---------- text ---------- */
+.i2-title{position:absolute;font:700 28px/1.2 var(--f-title);color:var(--ink)}
+.i2-big{position:absolute;font:700 34px/1.15 var(--f-title);color:var(--ink)}
+.i2-txt{position:absolute;font:600 24px/1.3 var(--f-body);color:var(--ink)}
+.i2-soft{position:absolute;font:600 22px/1.3 var(--f-body);color:var(--ink-soft)}
+.i2-cap{position:absolute;font:600 20px/1.2 var(--f-body);color:var(--ink-soft);white-space:nowrap}
+.i2-num{font-variant-numeric:tabular-nums}
+.i2-gold{position:absolute;display:grid;place-items:center;text-align:center;font:700 30px/1.15 var(--f-title);color:var(--key);text-wrap:balance}
+.i2-label{position:absolute;display:grid;place-items:center;padding:0 8px;background:var(--ground);font:600 20px/1.1 var(--f-body);color:var(--ink-soft);white-space:nowrap}
+
+/* ---------- frames, boxes, badges ---------- */
+.i2-env{position:absolute;box-sizing:border-box;border:3px solid var(--ink-soft);border-radius:28px}
+.i2-tab{position:absolute;box-sizing:border-box;padding:2px 16px;background:var(--ground);font:700 24px/32px var(--f-title);color:var(--ink-soft);letter-spacing:.02em}
+.i2-agentbox{position:absolute;box-sizing:border-box;border:4px solid var(--ink);border-radius:22px;background:color-mix(in srgb,var(--ink) 4%,var(--ground))}
+.i2-badge{position:absolute;box-sizing:border-box;display:grid;place-items:center;width:72px;height:72px;border:3px solid var(--ink-soft);border-radius:50%;background:var(--ground);color:var(--ink)}
+.i2-badge.ring{border:5px double var(--emph)}
+.i2-slot{position:absolute;box-sizing:border-box;border:3px solid var(--ink-soft);border-radius:16px;background:var(--ground)}
+.i2-slot .i2-slot-t{position:absolute;left:16px;top:10px;right:56px;font:700 26px/1.15 var(--f-title);color:var(--ink)}
+.i2-slot .pg-icon{position:absolute;right:12px;top:10px;color:var(--ink-soft)}
+.i2-lit{position:absolute;box-sizing:border-box;border:5px double var(--emph);border-radius:20px}
+.i2-lit.round{border-radius:50%}
+.i2-card{position:absolute;box-sizing:border-box;border:3px solid var(--ink-soft);border-radius:16px;background:var(--ground)}
+.i2-panel{position:absolute;box-sizing:border-box;border:3px solid var(--ink-soft);border-radius:18px;background:color-mix(in srgb,var(--ink) 4%,var(--ground))}
+.i2-panel.neg{border:4px dashed var(--neg)}
+.i2-panel.pos{border-color:var(--pos)}
+.i2-panel.key{border:4px double var(--key)}
+.i2-pill{position:absolute;box-sizing:border-box;display:flex;align-items:center;gap:16px;padding:0 20px;border:3px solid var(--ink-soft);border-radius:999px;background:var(--ground);font:700 28px/1.1 var(--f-title);color:var(--ink)}
+.i2-no{flex:none;display:grid;place-items:center;width:42px;height:42px;border:3px solid var(--ink);border-radius:50%;font:700 24px/1 var(--f-title)}
+.i2-wish{position:absolute;box-sizing:border-box;display:flex;align-items:center;gap:16px;padding:0 20px;border:4px double var(--key);border-radius:16px;background:color-mix(in srgb,var(--key) 10%,var(--ground));font:700 28px/1.15 var(--f-title);color:var(--ink)}
+.i2-wish svg{flex:none;color:var(--key)}
+
+.i2-bubble{position:absolute;box-sizing:border-box;display:flex;align-items:center;padding:6px 16px;border:3px solid var(--ink-soft);border-radius:18px;background:var(--ground);font:600 22px/1.2 var(--f-body);color:var(--ink)}
+.i2-bubble.me{border-color:var(--emph);background:color-mix(in srgb,var(--emph) 8%,var(--ground))}
+
+/* ---------- chips: a limit is dashed and red, a way is solid and green with a tick, a term is solid and blue ---------- */
+.i2-chip{position:absolute;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;border:2px solid var(--ink-soft);border-radius:999px;background:var(--ground);font:600 22px/1 var(--f-body);color:var(--ink);white-space:nowrap}
+.i2-chip.flow{position:static}
+.i2-chip.term{border-color:var(--emph);background:color-mix(in srgb,var(--emph) 10%,var(--ground))}
+.i2-chip.limit{border:2px dashed var(--neg);background:color-mix(in srgb,var(--neg) 10%,var(--ground))}
+.i2-chip.way{border-color:var(--pos);background:color-mix(in srgb,var(--pos) 12%,var(--ground))}
+.i2-chip.key{border-color:var(--key);background:color-mix(in srgb,var(--key) 12%,var(--ground))}
+.i2-chip.soft{border-style:dashed;color:var(--ink-soft)}
+.i2-chip svg{flex:none}
+/* the sign of a chip (a tick, a cross, a dot, a warning) is a stroke in the colour of the chip's own role, so it reads in both themes (the lead's dark-theme finding: it was drawn black, nearly invisible on the dark ground); a role never travels as colour alone: the sign is a shape */
+.i2-mark path{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+.i2-chip.way .i2-mark{color:var(--pos)}
+.i2-chip.limit .i2-mark{color:var(--neg)}
+.i2-chip.term .i2-mark{color:var(--emph)}
+.i2-group{position:absolute}
+/* no text-transform: uppercase here (WP-108, the lead's note): it is language-sensitive and an English term inside a Turkish slide would turn "i" into "İ" (CLAUDE.md, Language-tagged text); the title stays in the case it is written */
+.i2-group-t{font:700 22px/30px var(--f-body);color:var(--ink-soft);letter-spacing:.03em}
+.i2-chips{display:flex;flex-wrap:wrap;gap:10px 10px;margin-top:6px}
+
+/* ---------- table cells ---------- */
+.i2-cell{position:absolute;box-sizing:border-box;display:grid;place-items:center;border:2px solid var(--ink-soft);background:var(--ground);font:600 24px/1 var(--f-body);color:var(--ink);font-variant-numeric:tabular-nums}
+.i2-cell.head{background:color-mix(in srgb,var(--ink) 8%,var(--ground));font-weight:700;color:var(--ink-soft);font-size:21px}
+.i2-cell.none{color:var(--ink-soft)}
+.i2-cell.hit{border:3px solid var(--key);background:color-mix(in srgb,var(--key) 16%,var(--ground))}
+.i2-cell.id{justify-items:start;padding-left:14px;font-weight:700}
+.i2-cell.pos{border-color:var(--pos);background:color-mix(in srgb,var(--pos) 12%,var(--ground))}
+
+/* ---------- svg layer ---------- */
+.i2-svg{position:absolute;left:0;top:0;width:1680px;height:600px;overflow:visible;fill:none;stroke:var(--ink-soft);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.i2-svg [data-key]{transform-box:fill-box;transform-origin:center}
+.i2-svg text{font:600 22px/1.2 var(--f-body);fill:var(--ink);stroke:none}
+.i2-svg .sm{font-size:20px;fill:var(--ink-soft)}
+.i2-svg .b{font-weight:700}
+.i2-svg .ink{stroke:var(--ink)}
+.i2-svg .emph{stroke:var(--emph)}
+.i2-svg .neg{stroke:var(--neg)}
+.i2-svg .pos{stroke:var(--pos)}
+.i2-svg .key{stroke:var(--key)}
+.i2-svg .dash{stroke-dasharray:6 7}
+.i2-svg .thick{stroke-width:5}
+.i2-svg .thin{stroke-width:2}
+.i2-svg .node{fill:var(--ground)}
+.i2-svg .soft{fill:color-mix(in srgb,var(--ink) 7%,var(--ground))}
+.i2-svg .fillink{fill:var(--ink);stroke:none}
+.i2-svg .fillsoft{fill:var(--ink-soft);stroke:none}
+.i2-svg .fillhalf{fill:color-mix(in srgb,var(--ink) 28%,var(--ground))}
+.i2-svg .fillemph{fill:var(--emph);stroke:none}
+.i2-svg .fillneg{fill:var(--neg);stroke:none}
+.i2-svg .fillpos{fill:var(--pos);stroke:none}
+.i2-svg .fillkey{fill:var(--key);stroke:none}
+.i2-svg .track{stroke:color-mix(in srgb,var(--ink) 14%,var(--ground));stroke-width:56}
+.i2-svg .arrowhead{fill:var(--ink-soft);stroke:none}
+.i2-svg .arrowhead.emph{fill:var(--emph)}
+.i2-svg .arrowhead.neg{fill:var(--neg)}
+.i2-svg .arrowhead.pos{fill:var(--pos)}
+
+/* ---------- bars and gauges ---------- */
+.i2-bar{position:absolute;box-sizing:border-box;border-radius:4px;background:var(--emph)}
+.i2-bar.dash{border:3px dashed var(--ink-soft);background:var(--ground)}
+.i2-bar.neg{border:3px dashed var(--neg);background:color-mix(in srgb,var(--neg) 22%,var(--ground))}
+.i2-bar.key{background:var(--key)}
+.i2-bar.soft{background:var(--ink-soft)}
+.i2-bar.pos{background:var(--pos)}
+.i2-track{position:absolute;box-sizing:border-box;border:2px solid var(--ink-soft);border-radius:6px}
+.i2-fm{position:absolute;font:700 26px/1.2 var(--f-body);color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.i2-synth-tag{position:absolute;box-sizing:border-box;display:flex;align-items:center;padding:0 14px;height:34px;border:2px dashed var(--ink-soft);border-radius:999px;font:600 20px/1 var(--f-body);color:var(--ink-soft)}
+.i2-hatch{position:absolute;box-sizing:border-box;border:3px dashed var(--neg);background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--neg) 45%,var(--ground)) 0 6px,var(--ground) 6px 13px)}
+

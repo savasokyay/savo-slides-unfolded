@@ -1,0 +1,364 @@
+/* WP-104 (D-189, briefs 11 and 12; design in prototypes/w11-modes/binding-proposal.md): the look of the new modes of the I2RS w11 deck (knowledge-based recommenders): table-highlight mode cars (widgets/table-cars.js), chart-draw modes
+   plane, local-sim and budget (chart-plane.js, chart-localsim.js, chart-budget.js) and pipeline mode queries (pipeline-queries.js). Same rules as widgets.css and widgets-w07.css: tokens only, no colour literal; units are stage
+   pixels (a mode draws a box of 1680 x 600 and scales it once to its room, widgets/frames.js `fit`); the semantic roles of text are engine/css/roles.css ([data-role]) and no colour is written on an element that carries one.
+   Motion is not here: it is the Plan a widget returns (opacity, transform; D-039). A category is never colour alone (D-068): every colour travels with a shape, a frame style or a mark.
+   The rules of the pictures (prefixes: .cg the grid of the cars views utility and similarity, .dv diversify, .bg budget, .ls local-sim numeric, .pn plane (pages 12 and 13), .fq filter, .cq categorical, .qy queries, .lw ledger). */
+
+/* ====================================================================================================================================================================================================================================
+   cars / utility and cars / similarity (widgets/cars-grid.js): the grid both pictures share. Prefix .cg shared; roles: a colour never travels alone (D-068): the total bar's segments follow the order of the columns and differ in tint, the top rank
+   is a gold ring AND the number 1, the ringed row is a frame AND the others go grey, the tags t and c are a ring AND a letter. No colour on an element that carries [data-role] (roles.css would lose at equal specificity, so the head of the total
+   column, which carries the role `term`, has no colour of its own). ================================================================================================================================================================================================ */
+
+/* ---------- the column heads and the weight pills ---------- */
+.cg-hd{position:absolute;box-sizing:border-box;display:flex;align-items:flex-end;justify-content:center;text-align:center;font:700 30px/36px var(--f-title)}
+.cg-hd-ink{color:var(--ink)}
+.cg-w{position:absolute;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:8px;border:2px solid var(--ink-soft);border-radius:999px;background:var(--ground);font:600 22px/1 var(--f-body);color:var(--ink-soft);white-space:nowrap}
+.cg-w-n{font:700 24px/1 var(--f-body);color:var(--ink);font-variant-numeric:tabular-nums}
+.cg-wsum{position:absolute;display:flex;align-items:center;font:700 26px/1 var(--f-body);color:var(--ink-soft)}
+
+/* ---------- the rows ---------- */
+.cg-row{position:absolute;box-sizing:border-box;border-bottom:2px solid color-mix(in srgb,var(--ink) 14%,var(--ground))}
+.cg-g{position:absolute}
+.cg-id{position:absolute;display:flex;align-items:center;gap:14px;font:700 28px/1.1 var(--f-body);color:var(--ink)}
+.cg-id svg{flex:none;width:96px;height:41px;color:var(--ink-soft)}
+.cg-id-t{display:flex;flex-direction:column;gap:2px}
+.cg-tag{font:600 20px/1.2 var(--f-body);color:var(--ink-soft)}
+.cg-sub{position:absolute;box-sizing:border-box;font:600 22px/28px var(--f-body);color:var(--ink-soft);font-variant-numeric:tabular-nums;white-space:nowrap}
+.cg-cell{position:absolute;box-sizing:border-box;display:flex;align-items:center;gap:10px}
+.cg-num{flex:none;width:56px;text-align:right;font:700 28px/1 var(--f-body);color:var(--ink);font-variant-numeric:tabular-nums}
+.cg-track{flex:none;display:block;box-sizing:border-box;height:18px;border:2px solid var(--ink-soft);border-radius:6px;background:var(--ground);overflow:hidden}
+.cg-fill{display:block;height:100%;background:var(--emph);transform-origin:0 50%}
+
+/* ---------- the pinned target row of the similarity view, and the tags t and c of the formula sim(t, c) ---------- */
+.cg-target{position:absolute;box-sizing:border-box;border:3px solid var(--ink-soft);border-radius:14px;background:color-mix(in srgb,var(--emph) 7%,var(--ground))}
+.cg-tval{position:absolute;display:flex;align-items:center;font:700 26px/1 var(--f-body);color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.cg-mark{position:absolute;box-sizing:border-box;display:grid;place-items:center;border:3px solid var(--emph);border-radius:50%;background:var(--ground);font:italic 700 26px/1 var(--f-body);color:var(--ink)}
+
+/* ---------- the total: one segment per column (weight x score), the number, the rank ---------- */
+.cg-total{position:absolute;box-sizing:border-box;display:flex;border:2px solid var(--ink-soft);border-radius:8px;background:var(--ground);overflow:hidden}
+.cg-seg{display:block;flex:none;box-sizing:border-box;height:100%;border-right:2px solid var(--ground)}
+.cg-seg-0{background:var(--emph)}
+.cg-seg-1{background:color-mix(in srgb,var(--emph) 68%,var(--ground))}
+.cg-seg-2{background:color-mix(in srgb,var(--emph) 46%,var(--ground))}
+.cg-seg-3{background:color-mix(in srgb,var(--emph) 30%,var(--ground))}
+.cg-tv{position:absolute;display:flex;align-items:center;font:700 32px/1 var(--f-body);color:var(--ink);font-variant-numeric:tabular-nums}
+.cg-rank{position:absolute;box-sizing:border-box;display:grid;place-items:center;border:3px solid var(--ink-soft);border-radius:50%;background:var(--ground);font:700 24px/1 var(--f-body);color:var(--ink)}
+.cg-rank-1{border-color:var(--key)}
+
+/* ---------- the ringed row, the computation, the two purpose lines ---------- */
+.cg-hl{position:absolute;box-sizing:border-box;border:4px solid var(--emph);border-radius:16px}
+.cg-fm{position:absolute;box-sizing:border-box;display:flex;align-items:center;gap:24px;width:max-content;max-width:1552px;padding:0 22px;border:3px solid var(--emph);border-radius:14px;background:color-mix(in srgb,var(--emph) 6%,var(--ground))}
+.cg-fm-car{flex:none;display:flex;align-items:center;gap:12px;font:700 28px/1 var(--f-body);color:var(--ink)}
+.cg-fm-car svg{width:84px;height:36px;color:var(--ink-soft)}
+.cg-fm-f{display:block;font:700 28px/1.2 var(--f-body);color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}   /* a block, not a flex line: the spaces beside a subscript (Σ_d eval) are kept */
+.cg-pu{position:absolute;display:flex;align-items:baseline;gap:24px}
+.cg-pu-h{flex:none;width:210px;font:600 22px/1.3 var(--f-body);color:var(--ink-soft)}
+.cg-pu-t{font:600 27px/1.3 var(--f-body);color:var(--ink)}
+
+/* ====================================================================================================================================================================================================================================
+   cars / diversify (widgets/cars-div-grid.js): the table of the greedy selection that grows by columns. Prefix .dv; the computation box, the ring and the colour rules are the .cg ones above. A category is never colour alone (D-068): the choices carry a
+   number in a ring, the five near-twins a frame AND a label, what the shortlist cuts is grey AND behind a dashed line, the cost a cross AND red, its remedy a tick AND green. No colour on an element that carries [data-role] (the head `quality` is a new
+   term, the cost and the remedy sentences are roles of their own). ================================================================================================================================================================================ */
+.dv-hd{position:absolute;box-sizing:border-box;display:flex;align-items:flex-end;justify-content:center;text-align:center;font:700 22px/24px var(--f-title)}
+.dv-hd-ink{color:var(--ink)}
+.dv-row{position:absolute;box-sizing:border-box;border-bottom:2px solid color-mix(in srgb,var(--ink) 14%,var(--ground))}
+.dv-g{position:absolute}
+.dv-id{position:absolute;display:flex;align-items:center;gap:10px;font:700 22px/1 var(--f-body);color:var(--ink)}
+.dv-id svg{flex:none;width:56px;height:24px;color:var(--ink-soft)}
+.dv-trim{font:600 20px/1 var(--f-body);color:var(--ink-soft)}
+.dv-cell{position:absolute;box-sizing:border-box;display:flex;align-items:center;gap:8px}
+.dv-num{flex:none;text-align:right;font:700 22px/1 var(--f-body);color:var(--ink);font-variant-numeric:tabular-nums}
+.dv-track{flex:none;display:block;box-sizing:border-box;width:110px;height:14px;border:2px solid var(--ink-soft);border-radius:5px;background:var(--ground);overflow:hidden}
+.dv-fill{display:block;height:100%;background:var(--emph);transform-origin:0 50%}
+.dv-pick{box-sizing:border-box;display:grid;place-items:center;border:3px solid var(--emph);border-radius:50%;background:var(--ground);font:700 18px/1 var(--f-body);color:var(--ink)}
+.dv-pick-a{position:absolute}
+.dv-pick-s{flex:none;width:28px;height:28px}
+.dv-twins{position:absolute;box-sizing:border-box;border:3px solid var(--emph);border-radius:12px}
+.dv-twins-l{position:absolute;left:14px;top:-28px;padding:2px 12px;border:2px solid var(--emph);border-radius:999px;background:var(--ground);font:700 18px/22px var(--f-body);color:var(--ink);white-space:nowrap}
+.dv-cut{position:absolute;box-sizing:border-box;border-top:3px dashed var(--ink-soft)}
+.dv-cutl{position:absolute;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border:2px solid var(--ink-soft);border-radius:999px;background:var(--ground);font:700 18px/1 var(--f-body);color:var(--ink);white-space:nowrap}
+.dv-lt{position:absolute;font:700 24px/28px var(--f-title);color:var(--ink)}
+.dv-slot-ph{position:absolute;box-sizing:border-box;border:3px dashed color-mix(in srgb,var(--ink-soft) 55%,var(--ground));border-radius:12px}
+.dv-slot{position:absolute;box-sizing:border-box;display:flex;align-items:center;gap:12px;padding:0 14px;border:3px solid var(--emph);border-radius:12px;background:color-mix(in srgb,var(--emph) 7%,var(--ground));font:700 22px/1 var(--f-body);color:var(--ink)}
+.dv-slot svg{flex:none;width:60px;height:26px;color:var(--ink-soft)}
+.dv-cost{position:absolute;box-sizing:border-box;display:flex;flex-direction:column;gap:10px;padding:14px 16px;border:3px solid var(--ink-soft);border-radius:14px;background:var(--ground)}
+.dv-cost-r{display:flex;align-items:flex-start;gap:10px;font:600 22px/1.25 var(--f-body)}
+.dv-mark{flex:none;width:28px;height:28px;fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.dv-mark-neg{stroke:var(--neg)}
+.dv-mark-pos{stroke:var(--pos)}
+.dv-cost-c{font:600 18px/1.25 var(--f-body);color:var(--ink-soft)}
+
+/* ====================================================================================================================================================================================================================================
+   chart-draw / budget (widgets/budget-grid.js; page "Zero results", the budget bars, D-191): every set of options is a bar on ONE scale with a dashed budget line. Prefix .bg; the computation box (.cg-fm) and the ring (.cg-hl) are the .cg ones above. A category is
+   never colour alone (D-068): what passes the budget is hatched AND dashed AND crossed, a repair is green AND ticked, the given-up options are dashed AND dimmed, the answers of a split carry their number, the best question a ring AND a tick. No colour on an
+   element that carries [data-role]; tokens only. ================================================================================================================================================================================================================ */
+.bg-head{position:absolute;font:700 24px/34px var(--f-title);color:var(--ink)}
+.bg-cap{position:absolute;font:600 22px/28px var(--f-body);color:var(--ink-soft);white-space:nowrap}
+.bg-cap-r{text-align:right}
+.bg-limit-wrap{position:absolute}
+.bg-limit{position:absolute;box-sizing:border-box;width:0;border-left:3px dashed var(--ink)}
+.bg-limit-l{position:absolute;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:8px;border:2px solid var(--emph);border-radius:999px;background:var(--ground);font:600 22px/1 var(--f-body);color:var(--ink);white-space:nowrap}
+.bg-limit-l b{font-variant-numeric:tabular-nums}
+.bg-count{position:absolute;display:flex;align-items:baseline;gap:10px;font:600 24px/1 var(--f-body);color:var(--ink-soft)}
+.bg-count b{font:700 44px/1 var(--f-title);color:var(--ink)}
+.bg-count-big{gap:16px;font-size:30px}
+.bg-count-big b{font-size:84px}
+.bg-seg{position:absolute;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;border:3px solid var(--ink-soft);background:var(--ground);font:600 20px/1.15 var(--f-body);color:var(--ink);text-align:center;overflow:hidden}
+.bg-seg b{font:700 22px/1.15 var(--f-body);font-variant-numeric:tabular-nums}
+.bg-lux{background:color-mix(in srgb,var(--ink) 12%,var(--ground))}
+.bg-keep{border-color:var(--pos)}
+.bg-gone{border-style:dashed;background:transparent;opacity:.5}
+.bg-total{position:absolute;text-align:center;font:600 20px/22px var(--f-body);color:var(--ink-soft);font-variant-numeric:tabular-nums}
+.bg-band{position:absolute;box-sizing:border-box;border:2px dashed var(--neg);border-top:none;background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--neg) 45%,var(--ground)) 0 5px,var(--ground) 5px 11px)}
+.bg-verdict{position:absolute;display:flex;align-items:center;gap:10px;font:600 24px/1 var(--f-body);color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.bg-mark{flex:none;width:28px;height:28px;fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.bg-mark-neg{stroke:var(--neg)}
+.bg-mark-pos{stroke:var(--pos)}
+.bg-row{position:absolute}
+.bg-name{position:absolute;display:flex;align-items:center;font:600 22px/1.2 var(--f-body);color:var(--ink)}
+.bg-name-b{font-weight:700}
+.bg-heads2{position:absolute}
+.bg-ra{position:absolute}
+.bg-ans{position:absolute;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border:2px solid var(--ink-soft);font:700 22px/1 var(--f-body);color:var(--ink);font-variant-numeric:tabular-nums}
+.bg-ans-0{background:color-mix(in srgb,var(--emph) 38%,var(--ground))}
+.bg-ans-1{background:color-mix(in srgb,var(--emph) 28%,var(--ground))}
+.bg-ans-2{background:color-mix(in srgb,var(--emph) 20%,var(--ground))}
+.bg-ans-3{background:color-mix(in srgb,var(--emph) 12%,var(--ground))}
+.bg-bits{position:absolute;display:flex;align-items:center;justify-content:flex-end;font:700 28px/1 var(--f-body);color:var(--ink);font-variant-numeric:tabular-nums}
+.bg-track{position:absolute;box-sizing:border-box;display:block;height:18px;border:2px solid var(--ink-soft);border-radius:6px;background:var(--ground);overflow:hidden}
+.bg-fill{display:block;height:100%;background:var(--emph);transform-origin:0 50%}
+.bg-ask{position:absolute;display:flex;align-items:center;gap:10px;font:700 24px/1.1 var(--f-body);color:var(--ink)}
+.bg-inline{flex-direction:row;gap:10px;white-space:nowrap}
+
+/* ====================================================================================================================================================================================================================================
+   chart-draw / local-sim, numeric view (widgets/localsim-grid.js; page "More is not always better", three equal panels, D-191): prefix .ls. A category is never colour alone (D-068): the three alpha curves differ in stroke (solid, dashed, dotted) AND carry their label,
+   the target is a dashed gold line AND a label, the candidate a dot AND its score. No colour on an element that carries [data-role]; tokens only. ===================================================================================================================== */
+.ls-panel{position:absolute;box-sizing:border-box;border:3px solid var(--ink-soft);border-radius:18px;background:color-mix(in srgb,var(--ink) 4%,var(--ground))}
+.ls-head{position:absolute;font:700 26px/34px var(--f-title);color:var(--ink);white-space:nowrap}
+.ls-attr{position:absolute;font:600 22px/30px var(--f-body);color:var(--ink-soft);white-space:nowrap}
+.ls-svg{position:absolute;overflow:visible;fill:none;stroke:none}
+.ls-axis{fill:none;stroke:var(--ink-soft);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.ls-tick{font:600 20px/1.2 var(--f-body);fill:var(--ink-soft);stroke:none}
+.ls-tick-b{font-weight:700;fill:var(--ink)}
+.ls-curve{fill:none;stroke:var(--emph);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.ls-alpha{stroke-width:4}
+.ls-alpha-1{stroke-dasharray:14 9}
+.ls-alpha-2{stroke-dasharray:3 9}
+.ls-target{stroke:var(--key);stroke-width:3;stroke-dasharray:7 7}
+.ls-drop{stroke:var(--ink-soft);stroke-width:2;stroke-dasharray:5 6}
+.ls-dot{fill:var(--ink);stroke:none}
+.ls-score{font:700 24px/1.2 var(--f-body);fill:var(--ink);stroke:none;font-variant-numeric:tabular-nums}
+.ls-fm{position:absolute;display:block;font:700 22px/1.25 var(--f-body);color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ls-note{position:absolute;box-sizing:border-box;font:600 21px/1.3 var(--f-body);color:var(--ink-soft);text-wrap:pretty}
+.ls-note-main{color:var(--ink)}
+
+/* WP-104 (D-189, D-192, brief 12; the pictures of `chart-draw/plane`, pages 12 "Like this, but cheaper" and 13 "Fewer, bigger steps"): the look of the two pages. Same rules as the engine's
+   stylesheets: tokens only, no colour literal; units are design pixels of the 1680 x 600 box; no colour on an element that carries [data-role] (the gold sentence); motion is not here (opacity and transform are animated by the kit). A category is never colour
+   alone (D-068): the walk is blue AND numbered arrows, the shown car a ring, the replacing critique a dashed loop with its caption. */
+.pn-svg{position:absolute;overflow:visible;fill:none;stroke:none;pointer-events:none}
+.pn-grid{stroke:var(--ink-soft);stroke-width:2;opacity:.16}
+.pn-axis{fill:none;stroke:var(--ink-soft);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.pn-tick{font:600 20px/1.2 var(--f-body);fill:var(--ink-soft);stroke:none}
+.pn-axt{font:700 20px/1.2 var(--f-body);fill:var(--ink);stroke:none}      /* WP-104 / D-214: the title of an axis is bolder and darker than its tick labels */
+.pn-dot{position:absolute;box-sizing:border-box;border-radius:50%;background:var(--ink-soft)}
+.pn-dot-route{background:var(--emph)}
+.pn-ring{position:absolute;box-sizing:border-box;border:3px solid var(--emph);border-radius:50%}
+.pn-let{position:absolute;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font:700 22px/1 var(--f-body);color:var(--ink)}
+.pn-leg{fill:none;stroke:var(--emph);stroke-width:3.5;stroke-linecap:round}
+.pn-head{fill:var(--emph);stroke:none}
+.pn-head-ink{fill:var(--ink);stroke:none}
+.pn-loop{fill:none;stroke:var(--ink);stroke-width:3;stroke-dasharray:6 7;stroke-linecap:round}
+.pn-dot-svg{fill:var(--ink-soft);stroke:none}
+.pn-dot-route-svg{fill:var(--emph);stroke:none}
+.pn-bd{position:absolute;box-sizing:border-box;display:grid;place-items:center;border:3px solid var(--emph);border-radius:50%;background:var(--ground);font:700 20px/1 var(--f-body);color:var(--ink)}
+.pn-card{position:absolute;box-sizing:border-box;display:flex;align-items:center;gap:8px;padding:6px 10px;border:3px solid var(--ink-soft);border-radius:12px;background:var(--ground);color:var(--ink)}
+.pn-card-l{flex:none;display:flex;flex-direction:column;align-items:center;gap:2px;width:116px;font:700 22px/1.1 var(--f-body)}
+.pn-card-l svg{width:96px;height:41px;color:var(--ink-soft)}
+.pn-card-r{flex:1;display:flex;flex-direction:column;gap:2px;align-items:stretch}
+.pn-v{box-sizing:border-box;padding:2px 8px;border:2px solid transparent;border-radius:8px;font:700 22px/1.2 var(--f-body);font-variant-numeric:tabular-nums;text-align:right;color:var(--ink);white-space:nowrap}
+.pn-v-chg{border-color:var(--emph);background:color-mix(in srgb,var(--emph) 10%,var(--ground))}
+.pn-btn{position:absolute;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 10px 0 40px;border:2px solid var(--emph);border-radius:999px;background:color-mix(in srgb,var(--emph) 12%,var(--ground));font:600 22px/1 var(--f-body);color:var(--ink);white-space:nowrap}
+.pn-num{box-sizing:border-box;display:grid;place-items:center;flex:none;width:26px;height:26px;border:2px solid var(--emph);border-radius:50%;background:var(--ground);font:700 17px/1 var(--f-body)}
+/* WP-104 (the user's review of w11, page 12, batch 3): the number of a button stands at the LEFT of its box, at the same x in every button, and the word is centred in the room that is left (the padding on the left is the number's: 6 + 26 + 8) */
+.pn-btn>.pn-num{position:absolute;left:6px;top:50%;margin-top:-13px}
+.pn-chip{position:absolute;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border:2px solid var(--emph);border-radius:999px;background:color-mix(in srgb,var(--emph) 12%,var(--ground));font:700 22px/1 var(--f-body);font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap}
+.pn-cap{position:absolute;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font:600 22px/1.2 var(--f-body);color:var(--ink);white-space:nowrap}
+.pn-panel{position:absolute;box-sizing:border-box;border:3px solid var(--ink-soft);border-radius:18px;background:color-mix(in srgb,var(--ink) 4%,var(--ground))}
+.pn-lg-t{position:absolute;font:600 22px/28px var(--f-body);color:var(--ink);white-space:nowrap}
+.pn-lg-ex{color:var(--ink-soft)}
+.pn-gold{position:absolute;box-sizing:border-box;display:grid;place-items:center;text-align:center;font:700 28px/1.15 var(--f-title);text-wrap:balance}
+.pn-ev-t{position:absolute;font:700 22px/28px var(--f-body);color:var(--ink);white-space:nowrap}
+.pn-ev-l{position:absolute;font:600 22px/30px var(--f-body);color:var(--ink);white-space:nowrap}
+.pn-ev-v{position:absolute;font:700 22px/30px var(--f-body);color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pn-track{position:absolute;display:block;box-sizing:border-box;border:2px solid var(--ink-soft);border-radius:6px;background:var(--ground);overflow:hidden}
+.pn-fill{display:block;height:100%;background:var(--emph);transform-origin:0 50%}
+.pn-ev-c{position:absolute;box-sizing:border-box;font:600 18px/22px var(--f-body);color:var(--ink-soft)}
+
+/* ---------- page 13: the tables, the cross-hair, the numbers on the cars, the hatched corner ---------- */
+.pn-title{position:absolute;font:700 26px/1.2 var(--f-title);color:var(--ink);white-space:nowrap}
+.pn-row{position:absolute;box-sizing:border-box;border:2px solid var(--ink-soft);border-radius:999px;background:var(--ground)}
+.pn-row-on{border-width:3px;border-color:var(--emph);background:color-mix(in srgb,var(--emph) 10%,transparent);pointer-events:none}
+.pn-row-l{position:absolute;display:flex;align-items:center;font:600 22px/1 var(--f-body);color:var(--ink);white-space:nowrap}
+.pn-num-l{position:absolute}
+.pn-stats{position:absolute;box-sizing:border-box;pointer-events:none}
+.pn-pct{position:absolute;display:flex;align-items:center;justify-content:flex-end;font:700 22px/1 var(--f-body);font-variant-numeric:tabular-nums;color:var(--ink)}
+.pn-strip{position:absolute;display:flex;align-items:center;gap:4px}
+.pn-pill{box-sizing:border-box;display:grid;place-items:center;flex:none;height:36px;border:2px solid var(--ink-soft);border-radius:999px;background:var(--ground);font:700 20px/1 var(--f-body);color:var(--ink)}
+.pn-xh{fill:none;stroke:var(--key);stroke-width:3;stroke-dasharray:7 7}
+.pn-dot-cur{background:var(--ink)}
+.pn-ring-key{border-width:4px;border-color:var(--key)}
+.pn-tag{position:absolute;box-sizing:border-box;display:grid;place-items:center;border:2px solid var(--ink-soft);border-radius:50%;background:var(--ground);font:700 18px/1 var(--f-body);color:var(--ink)}
+.pn-tag-on{border-width:3px;border-color:var(--emph);background:color-mix(in srgb,var(--emph) 12%,transparent)}
+.pn-hatch{position:absolute;box-sizing:border-box;border:3px dashed var(--neg);background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--neg) 45%,var(--ground)) 0 6px,var(--ground) 6px 13px)}
+.pn-hl{position:absolute;box-sizing:border-box;display:flex;align-items:center;justify-content:center;padding:0 14px;border:2px solid var(--neg);border-radius:28px;background:color-mix(in srgb,var(--neg) 14%,var(--ground));font:600 22px/27px var(--f-body);color:var(--ink);text-align:center}
+
+/* WP-104 (D-189, brief 12; the picture of `table-highlight/cars`, view filter, page "Retrieval is filtering"): the look of the table. Tokens only, no colour literal; units are design pixels of
+   the 1680 x 600 box; no motion here (opacity and transform are animated by the kit). A category is never colour alone (D-068): a removed car is dim AND its cell struck AND a cross with the word of the requirement; a car that is left is lit AND carries ticks. */
+.fq-title{position:absolute;font:700 26px/1.2 var(--f-title);color:var(--ink);white-space:nowrap}
+.fq-head{position:absolute;box-sizing:border-box;display:flex;align-items:flex-end;font:700 20px/1.15 var(--f-body);color:var(--ink-soft)}
+.fq-row{position:absolute;box-sizing:border-box;border-bottom:2px solid color-mix(in srgb,var(--ink) 14%,var(--ground))}
+.fq-lit{position:absolute;box-sizing:border-box;border-radius:10px;background:color-mix(in srgb,var(--emph) 9%,transparent)}
+.fq-sil{position:absolute;left:8px;top:8px;width:64px;height:27px}
+.fq-sil svg{display:block;width:64px;height:27px;color:var(--ink-soft)}
+.fq-sil-cell{left:0;top:9px;width:56px;height:24px}
+.fq-sil-cell svg{width:56px;height:24px}
+.fq-name{position:absolute;left:86px;top:0;height:42px;display:flex;align-items:center;font:700 22px/1 var(--f-body);color:var(--ink);white-space:nowrap}
+.fq-cell{position:absolute;box-sizing:border-box;display:flex;align-items:center;font:700 22px/1 var(--f-body);font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap}
+.fq-val{position:relative;display:inline-block}
+.fq-strike{position:absolute;left:-4px;right:-4px;top:50%;display:block;height:3px;margin-top:-1px;border-radius:2px;background:var(--neg);transform-origin:0 50%}
+.fq-mark{position:absolute;display:flex;align-items:center;gap:10px;height:28px}
+.fq-svg{flex:none;width:24px;height:24px;overflow:visible;fill:none;stroke-width:4.4;stroke-linecap:round;stroke-linejoin:round}
+/* WP-104 (the user's review of w11, page 6): the tick and the cross are 24 px (they were 28) so the numbered pairs fit; a requirement's number is a circle at the right of its chip (arrives with it) and the same number, smaller, stands beside each tick. The ring is the chip's own colour, the digit the ink; the roles of the tick (green) and the cross (red) are untouched. */
+.fq-num{flex:none;display:block;overflow:visible}
+.fq-num-ring{fill:var(--ground);stroke:var(--emph);stroke-width:2.6}
+.fq-num-d{fill:var(--ink);font:700 19px var(--f-body);text-anchor:middle;font-variant-numeric:tabular-nums}
+.fq-num-chip{position:absolute;left:100%;top:50%;margin:-17px 0 0 12px}
+.fq-tk{display:flex;align-items:center;gap:3px}
+.fq-cross{stroke:var(--neg)}
+.fq-tick{stroke:var(--pos)}
+.fq-reason{font:600 20px/1 var(--f-body);color:var(--ink-soft);white-space:nowrap}
+.fq-ticks{position:absolute;display:flex;align-items:center;gap:8px;height:28px}
+.fq-chip{position:absolute;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 20px;border:2px solid var(--emph);border-radius:999px;background:color-mix(in srgb,var(--emph) 12%,var(--ground));font:600 22px/1 var(--f-body);color:var(--ink)}
+.fq-chip-l{white-space:nowrap}
+.fq-chip-n{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fq-count{position:absolute;display:flex;align-items:center;font:700 76px/1 var(--f-title);color:var(--ink);font-variant-numeric:tabular-nums}
+.fq-sub{position:absolute;font:600 22px/1.3 var(--f-body);color:var(--ink-soft)}
+.fq-adj{position:absolute;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border:2px dashed var(--ink-soft);border-radius:999px;font:600 22px/1 var(--f-body);color:var(--ink)}
+
+/* WP-104 (D-189, brief 12; the picture of `chart-draw/local-sim`, view categorical, page 10b): the look of the matrix. Tokens only, no colour literal; units are design pixels of the 1680 x 600 box;
+   no motion here (opacity and transform are animated by the kit). A cell is never told by colour alone (D-068): the diagonal is tinted AND is 1, a near pair is tinted AND has a value, the wanted row and the offered column are lit AND the example cell is ringed. */
+.cq-title{position:absolute;font:700 26px/1.2 var(--f-title);color:var(--ink);white-space:nowrap}
+.cq-corner{position:absolute;box-sizing:border-box;font:600 22px/1.2 var(--f-body);color:var(--ink-soft);white-space:nowrap}   /* WP-104 (the user's last review, page 10b): 22 px like the heads' names (it was 20): the label "offered →, wanted ↓" stands on their baseline (CQ.CORNER_Y) */
+.cq-head{position:absolute;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;padding-bottom:4px}
+.cq-sil{flex:none;width:56px;height:24px}
+.cq-sil svg{display:block;width:56px;height:24px;color:var(--ink-soft)}
+.cq-sil-r{width:64px;height:27px}
+.cq-sil-r svg{width:64px;height:27px}
+.cq-hname{font:700 22px/1.1 var(--f-body);color:var(--ink);text-align:center}
+.cq-rowhead{position:absolute;box-sizing:border-box;display:flex;align-items:center;gap:12px;padding:0 6px}
+.cq-rname{flex:1;font:700 22px/1.1 var(--f-body);color:var(--ink)}
+.cq-lit{position:absolute;box-sizing:border-box;border-radius:10px;background:color-mix(in srgb,var(--emph) 10%,transparent)}
+.cq-cell{position:absolute;box-sizing:border-box;border:2px solid var(--ink-soft);border-radius:10px;background:var(--ground)}
+.cq-cell-d{background:color-mix(in srgb,var(--ink) 8%,var(--ground))}
+.cq-val{position:absolute;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font:700 28px/1 var(--f-body);font-variant-numeric:tabular-nums;color:var(--ink)}
+.cq-val-z{color:var(--ink-soft)}
+.cq-val-near{background:color-mix(in srgb,var(--emph) 14%,transparent);border-radius:10px}
+.cq-ring{position:absolute;box-sizing:border-box;border:4px solid var(--key);border-radius:14px;pointer-events:none}
+.cq-branch{position:absolute;box-sizing:border-box;display:flex;justify-content:center;white-space:nowrap;font:700 22px/1.2 var(--f-body);color:var(--ink)}   /* one line, centred on its bracket even when the word is wider than the group (Turkish "yüksek gövde" over one column) */
+.cq-svg{position:absolute;overflow:visible;fill:none;stroke:none;pointer-events:none}
+.cq-bracket{fill:none;stroke:var(--ink-soft);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.cq-rule{position:absolute;box-sizing:border-box;font:600 22px/1.3 var(--f-body);color:var(--ink-soft)}
+.cq-fm{position:absolute;box-sizing:border-box;font:700 30px/1.2 var(--f-body);color:var(--ink);font-variant-numeric:tabular-nums}
+.cq-note{position:absolute;box-sizing:border-box;font:600 22px/1.3 var(--f-body);color:var(--ink-soft);text-wrap:pretty}
+.cq-note-main{color:var(--ink)}
+
+/* WP-104 (D-189, brief 12; the pictures of `pipeline/queries`, pages 5 "Three inputs, one query", 3 "One need, two ways to say it" and 14 "Remembering the user"): the look. Tokens only, no colour literal; units are design pixels of the 1680 x 600 box; no motion here
+   (opacity and transform are animated by the kit). A category is never colour alone (D-068): the buyer's attribute that triggers the rule is lit AND ringed, the rule says "if" and "then" in words, the query is one boxed sentence with an arrow from each input. */
+.qy-svg{position:absolute;overflow:visible;fill:none;stroke:none;pointer-events:none}
+.qy-arrow{transform-origin:50% 0}
+.qy-line{fill:none;stroke:var(--emph);stroke-width:4;stroke-linecap:round}
+.qy-head{fill:var(--emph);stroke:none}
+.qy-card{position:absolute;box-sizing:border-box;border:3px solid var(--ink-soft);border-radius:18px;background:color-mix(in srgb,var(--ink) 4%,var(--ground))}
+.qy-title{position:absolute;left:20px;top:12px;font:700 26px/1.2 var(--f-title);color:var(--ink);white-space:nowrap}
+.qy-urow{position:absolute;box-sizing:border-box;padding:0 8px}
+.qy-ulabel{font:600 20px/1.2 var(--f-body);color:var(--ink-soft)}
+.qy-uval{font:700 24px/1.25 var(--f-body);color:var(--ink);white-space:nowrap}
+.qy-lit{position:absolute;box-sizing:border-box;border:3px solid var(--emph);border-radius:12px;background:color-mix(in srgb,var(--emph) 12%,transparent);pointer-events:none}
+.qy-thead{position:absolute;box-sizing:border-box}
+.qy-hcell{position:absolute;bottom:0;font:700 20px/1.1 var(--f-body);color:var(--ink-soft)}
+.qy-trow{position:absolute;box-sizing:border-box;border-bottom:2px solid color-mix(in srgb,var(--ink) 14%,var(--ground))}
+.qy-name{position:absolute;left:0;top:0;height:42px;display:flex;align-items:center;font:700 22px/1 var(--f-body);color:var(--ink);white-space:nowrap}
+.qy-cell{position:absolute;top:0;height:42px;display:flex;align-items:center;font:600 22px/1 var(--f-body);font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap}
+.qy-rule{position:absolute;box-sizing:border-box;padding:8px 18px;border:3px solid var(--emph);border-radius:16px;background:color-mix(in srgb,var(--emph) 10%,var(--ground))}
+.qy-rword{font:700 20px/1.2 var(--f-body);color:var(--ink-soft)}
+.qy-rtext{font:700 24px/1.25 var(--f-body);color:var(--ink)}
+.qy-query{position:absolute;box-sizing:border-box;display:flex;align-items:center;gap:28px;padding:0 28px;border:3px solid var(--emph);border-radius:22px;background:color-mix(in srgb,var(--emph) 8%,var(--ground))}
+.qy-qlabel{flex:none;font:700 26px/1.2 var(--f-title);color:var(--ink)}
+.qy-qtext{font:700 28px/1.25 var(--f-body);color:var(--ink);white-space:nowrap}
+
+/* ---------- page 3: the split scene, the two loops, the evidence, the gold sentence ---------- */
+.qy-bubble{position:absolute;box-sizing:border-box;display:grid;place-items:center;padding:0 22px;border:3px solid var(--ink-soft);border-radius:999px;background:var(--ground);font:600 24px/1.2 var(--f-body);color:var(--ink);text-align:center}
+.qy-divider{position:absolute;box-sizing:border-box;border-left:3px dashed var(--ink-soft);opacity:.6}
+.qy-funnel{position:absolute;width:56px;height:56px}
+.qy-funnel svg{display:block;width:56px;height:56px;color:var(--ink-soft)}
+.qy-car{position:absolute;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:3px solid var(--ink-soft);border-radius:12px;background:var(--ground)}
+.qy-car-s{gap:2px}
+.qy-car-target{border-color:var(--key);border-width:4px;background:color-mix(in srgb,var(--key) 10%,var(--ground))}
+.qy-csil{flex:none;width:72px;height:31px}
+.qy-csil svg{display:block;width:72px;height:31px;color:var(--ink-soft)}
+.qy-car-s .qy-csil,.qy-car-s .qy-csil svg{width:52px;height:22px}
+.qy-cname{font:700 22px/1.1 var(--f-body);color:var(--ink);white-space:nowrap}
+.qy-car-out{position:absolute;box-sizing:border-box;display:grid;place-items:center;border:3px dashed var(--ink-soft);border-radius:12px;background:color-mix(in srgb,var(--ground) 62%,transparent);pointer-events:none}
+.qy-xsvg{position:absolute;overflow:visible;fill:none;stroke:none}
+.qy-car-out .qy-xsvg{position:static}
+.qy-cross{fill:none;stroke:var(--neg);stroke-width:4;stroke-linecap:round}
+.qy-chip{position:absolute;box-sizing:border-box;display:flex;align-items:center;justify-content:center;padding:0 16px;border:2px solid var(--emph);border-radius:999px;background:color-mix(in srgb,var(--emph) 12%,var(--ground));font:600 22px/1 var(--f-body);color:var(--ink);white-space:nowrap}
+.qy-count{position:absolute;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font:700 30px/1 var(--f-title);color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.qy-ring{fill:none;stroke:var(--ink-soft);stroke-width:2;stroke-dasharray:6 8;opacity:.7}
+.qy-cap{position:absolute;font:600 20px/1.2 var(--f-body);color:var(--ink-soft);white-space:nowrap}
+.qy-loop{position:absolute;box-sizing:border-box}
+.qy-lt{position:absolute;left:0;top:0;font:700 22px/1.2 var(--f-body);color:var(--ink);white-space:nowrap}
+.qy-node{position:absolute;box-sizing:border-box;display:flex;align-items:center;justify-content:center;padding:0 8px;border:3px solid var(--ink-soft);border-radius:12px;background:var(--ground);font:600 20px/1.15 var(--f-body);color:var(--ink);text-align:center}
+.qy-node-dec{border-color:var(--emph);background:color-mix(in srgb,var(--emph) 12%,var(--ground))}
+.qy-back{fill:none;stroke:var(--ink-soft);stroke-width:3;stroke-dasharray:6 7;stroke-linecap:round;stroke-linejoin:round}
+.qy-head-ink{fill:var(--ink-soft);stroke:none}
+.qy-evt{position:absolute;font:700 22px/1.2 var(--f-body);color:var(--ink);white-space:nowrap}
+.qy-evl{position:absolute;font:600 22px/30px var(--f-body);color:var(--ink);white-space:nowrap}
+.qy-evv{position:absolute;font:700 22px/30px var(--f-body);color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.qy-track{position:absolute;display:block;box-sizing:border-box;border:2px solid var(--ink-soft);border-radius:6px;background:var(--ground);overflow:hidden}
+.qy-fill{display:block;height:100%;background:var(--emph);transform-origin:0 50%}
+.qy-gold{position:absolute;box-sizing:border-box;display:grid;place-items:center;text-align:center;font:700 28px/1.2 var(--f-title);text-wrap:balance}
+
+/* ---------- page 14: the two sessions, the three steps, the evidence charts ---------- */
+.qy-title-r{left:auto}
+.qy-scard{position:absolute;box-sizing:border-box;border:3px solid var(--ink-soft);border-radius:18px;background:color-mix(in srgb,var(--ink) 4%,var(--ground))}
+.qy-stitle{position:absolute;font:700 24px/1.2 var(--f-title);color:var(--ink);white-space:nowrap}
+.qy-ssub{position:absolute;font:600 20px/1.2 var(--f-body);color:var(--ink-soft);white-space:nowrap}
+.qy-wl{position:absolute;font:600 22px/30px var(--f-body);color:var(--ink);white-space:nowrap}
+.qy-wv{position:absolute;font:700 22px/30px var(--f-body);color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.qy-wmoved{position:absolute;box-sizing:border-box;border:2px solid var(--emph);border-radius:10px;background:color-mix(in srgb,var(--emph) 10%,transparent);pointer-events:none}
+.qy-mark{position:absolute;box-sizing:border-box;display:grid;place-items:center;border:2px solid var(--ink-soft);border-radius:50%;background:var(--ground);font:700 15px/1 var(--f-body);color:var(--ink)}
+.qy-qn{position:absolute;font:600 20px/1.2 var(--f-body);color:var(--ink-soft);white-space:nowrap}
+.qy-saved{position:absolute;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border:2px solid var(--pos);border-radius:999px;background:color-mix(in srgb,var(--pos) 12%,var(--ground));font:700 22px/1 var(--f-body);color:var(--ink);white-space:nowrap}
+.qy-step{position:absolute;box-sizing:border-box;display:flex;align-items:center;gap:16px;padding:0 20px;border:2px solid var(--emph);border-radius:999px;background:color-mix(in srgb,var(--emph) 10%,var(--ground))}
+.qy-snum{box-sizing:border-box;display:grid;place-items:center;flex:none;width:32px;height:32px;border:2px solid var(--emph);border-radius:50%;background:var(--ground);font:700 20px/1 var(--f-body);color:var(--ink)}
+.qy-stext{font:700 24px/1.2 var(--f-body);color:var(--ink);white-space:nowrap}
+.qy-chart{position:absolute;box-sizing:border-box}
+.qy-unch{position:absolute;box-sizing:border-box;font:600 22px/1.3 var(--f-body);color:var(--ink-soft)}
+
+/* WP-104 (D-189, D-190, brief 12; the picture of `compare/ledger`, page 15 "The cost of knowledge"): the look. Tokens only, no colour literal; units are design pixels of the 1680 x 600 box;
+   no motion here (opacity and transform are animated by the kit). A kind is never colour alone (D-068): a cost carries a cross, a remedy a tick, a gain a tick, and the columns are headed Costs and What helps. */
+.lw-svg{position:absolute;overflow:visible;fill:none;stroke:none;pointer-events:none}
+.lw-mark{flex:none;width:28px;height:28px;overflow:visible;fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.lw-cross{stroke:var(--neg)}
+.lw-tick{stroke:var(--pos)}
+.lw-line{fill:none;stroke:var(--ink-soft);stroke-width:4;stroke-linecap:round}
+.lw-head-a{fill:var(--ink-soft);stroke:none}
+.lw-head{position:absolute;font:700 26px/1.2 var(--f-title);color:var(--ink);white-space:nowrap}
+.lw-gain{position:absolute;box-sizing:border-box;display:flex;align-items:center;gap:8px;padding:0 18px;border:2px solid var(--pos);border-radius:999px;background:color-mix(in srgb,var(--pos) 12%,var(--ground))}
+.lw-gtext{font:700 22px/1 var(--f-body);color:var(--ink);white-space:nowrap}
+.lw-card{position:absolute;box-sizing:border-box;display:flex;align-items:center;gap:14px;padding:0 20px;border:3px solid var(--ink-soft);border-radius:14px;background:var(--ground)}
+.lw-card-cost{border-color:var(--neg);background:color-mix(in srgb,var(--neg) 8%,var(--ground))}
+.lw-card-fix{border-color:var(--pos);background:color-mix(in srgb,var(--pos) 8%,var(--ground))}
+.lw-ctext{font:700 22px/1.2 var(--f-body);color:var(--ink)}
+.lw-note{position:absolute;box-sizing:border-box;font:600 20px/1.3 var(--f-body);color:var(--ink-soft)}
